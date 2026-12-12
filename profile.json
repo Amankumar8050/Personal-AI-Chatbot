@@ -1,0 +1,172 @@
+{
+  "personal_information": {
+    "name": "Aman Kumar"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "degree_short": "B.Tech",
+      "branch": "Computer Science and Engineering (AI & ML)",
+      "college": "Government Engineering College Khagaria",
+      "university": "Bihar Engineering University, Patna",
+      "cgpa": 8.08,
+      "latest_completed_semester": "4th Semester",
+      "duration": "2025-2028",
+      "current_year": "3rd Year"
+    },
+    {
+      "degree": "Diploma",
+      "branch": "Computer Science Engineering",
+      "board": "State Board of Technical Education, Bihar (SBTE Bihar)",
+      "gpa": 8.48
+    }
+  ],
+  "skills": {
+    "programming_languages": [
+      "Python",
+      "Java",
+      "C",
+      "JavaScript"
+    ],
+    "web_development": [
+      "HTML",
+      "CSS",
+      "PHP"
+    ],
+    "ai_ml_and_llm": [
+      {
+        "name": "Generative AI / LLM Development",
+        "proficiency": "Learning"
+      },
+      "Pydantic",
+      "Prompt Engineering",
+      "Groq API",
+      "JSON",
+      "Tokenization"
+    ],
+    "other_technologies": [
+      "AWS fundamentals",
+      "Cloud Computing basics"
+    ]
+  },
+  "projects": [
+    {
+      "name": "AI Resume Screening System",
+      "category": "Generative AI / LLM Application",
+      "description": "An AI-powered resume screening system that analyzes resumes, extracts candidate information and skills, and evaluates candidates against job requirements.",
+      "features": [
+        "Resume analysis",
+        "Candidate information extraction",
+        "Skills extraction",
+        "Candidate ranking based on job requirements",
+        "Structured JSON output",
+        "Pydantic validation"
+      ],
+      "technologies": [
+        "Python",
+        "Groq API",
+        "Pydantic",
+        "JSON"
+      ],
+      "role": "Individual Developer",
+      "status": "Completed",
+      "github": "https://github.com/Amankumar8050/AI-Resume-Screening"
+    },
+    {
+      "name": "Rock vs Mine Prediction",
+      "category": "Machine Learning",
+      "description": "A machine learning classification system that predicts whether an underwater object is a Rock or Mine using SONAR signal data.",
+      "algorithm": "Logistic Regression",
+      "dataset": "UCI SONAR Dataset",
+      "features": [
+        "Data preprocessing",
+        "SONAR signal analysis",
+        "Binary classification",
+        "Model evaluation"
+      ],
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Scikit-learn",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "reported_metrics": {
+        "training_accuracy_percent": 83.42,
+        "testing_accuracy_percent": 76.19
+      },
+      "role": "Individual Developer",
+      "status": "Completed",
+      "github": "https://github.com/Amankumar8050/Rock-vs-Mine-Prediction"
+    }
+  ],
+  "experience": [
+    {
+      "program": "AWS Virtual Internship",
+      "description": "Completed a virtual internship focused on foundational knowledge of Amazon Web Services and its services.",
+      "skills_learned": [
+        "AWS fundamentals",
+        "Cloud computing basics",
+        "AWS services"
+      ]
+    },
+    {
+      "organization": "MAGADH ENGINEERING & TECHNOLOGY",
+      "role": "Java Intern",
+      "duration": "2 weeks",
+      "description": "Completed a Java internship focused on Core Java, object-oriented programming concepts, and practical programming assignments.",
+      "skills_learned": [
+        "Core Java",
+        "Object-Oriented Programming",
+        "Practical Java assignments"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "AI AIXPO Science Exhibition",
+      "type": "Technical Exhibition",
+      "achievement": "Participated"
+    },
+    {
+      "title": "Smart India Hackathon 2026",
+      "type": "Hackathon",
+      "achievement": "Participated"
+    },
+    {
+      "title": "LeetCode Problem-Solving Milestone",
+      "type": "Coding Milestone",
+      "platform": "LeetCode",
+      "problems_solved": 63,
+      "difficulty_breakdown": {
+        "easy": 31,
+        "medium": 27,
+        "hard": 5
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Virtual Internship Completion Certificate",
+      "type": "Internship Completion Certificate"
+    },
+    {
+      "name": "Soft Skills",
+      "organization": "IIT Roorkee",
+      "platform": "NPTEL / SWAYAM",
+      "type": "Elite Certificate",
+      "duration": "12 weeks",
+      "period": "July-October 2026",
+      "consolidated_score_percent": 60,
+      "online_assignments_score": "24.56/25",
+      "proctored_exam_score": "34.5/75",
+      "recommended_credits": 4
+    }
+  ],
+  "social_links": {
+    "linkedin": "https://www.linkedin.com/in/amankr913",
+    "github": "https://github.com/Amankumar8050",
+    "leetcode": "https://leetcode.com/u/Amankumar8050/"
+  }
+}
