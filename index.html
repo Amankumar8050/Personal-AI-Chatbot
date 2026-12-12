@@ -293,6 +293,91 @@ textarea::placeholder {
 
 }
 
+
+/* =====================================
+   MARKDOWN RESPONSE STYLING
+===================================== */
+
+.message-content {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Headings */
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+    margin: 16px 0 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Paragraphs */
+.message-content p {
+    margin: 8px 0;
+}
+
+/* Bold text */
+.message-content strong {
+    font-weight: 700;
+}
+
+/* Lists */
+.message-content ul,
+.message-content ol {
+    padding-left: 25px;
+    margin: 10px 0;
+}
+
+.message-content li {
+    margin: 5px 0;
+}
+
+/* Inline code */
+.message-content code {
+    background: #333;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+/* Code blocks */
+.message-content pre {
+    background: #111;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.message-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* Links */
+.message-content a {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+/* Blockquotes */
+.message-content blockquote {
+    border-left: 3px solid #777;
+    padding-left: 12px;
+    margin: 12px 0;
+    color: #bbb;
+}
+
+/* Horizontal line */
+.message-content hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 15px 0;
+}
+
+
 </style>
 </head>
 
@@ -380,10 +465,13 @@ textarea::placeholder {
 </div>
 
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
 <script>
-
 "use strict";
-
 
 // =====================================
 // BACKEND CONFIGURATION
@@ -397,13 +485,9 @@ const API_URL = "https://personal-ai-chatbot-h0ti.onrender.com/chat";
 // =====================================
 
 const input = document.getElementById("userInput");
-
 const sendBtn = document.getElementById("sendBtn");
-
 const chatContainer = document.getElementById("chatContainer");
-
 const newChatBtn = document.getElementById("newChat");
-
 const historyContainer = document.getElementById("history");
 
 
@@ -412,15 +496,27 @@ const historyContainer = document.getElementById("history");
 // =====================================
 
 let chatHistory = [];
-
 let isLoading = false;
-
 let currentChatId = null;
 
-// Conversations are persisted in this browser's localStorage.
 const STORAGE_KEY = "personal_ai_conversations";
 
 let conversations = [];
+
+
+// =====================================
+// MARKDOWN CONFIGURATION
+// =====================================
+
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
+function renderMarkdown(content) {
+    const html = marked.parse(content);
+    return DOMPurify.sanitize(html);
+}
 
 
 // =====================================
@@ -457,18 +553,23 @@ function saveConversations() {
             STORAGE_KEY,
             JSON.stringify(conversations)
         );
+
     } catch (error) {
         console.error("Unable to save conversations:", error);
-        alert("Chat history could not be saved. Browser storage may be full or unavailable.");
+
+        alert(
+            "Chat history could not be saved. Browser storage may be full or unavailable."
+        );
     }
 }
 
 
 function restoreConversations() {
     conversations = loadConversations();
+
     historyContainer.innerHTML = "";
 
-    // Keep newest conversations at the top of the sidebar.
+    // Keep newest conversations at the top.
     [...conversations].reverse().forEach(conversation => {
         addHistoryItem(conversation.title, conversation.id);
     });
@@ -517,7 +618,13 @@ function addMessage(role, content) {
 
     messageContent.className = "message-content";
 
-    messageContent.textContent = content;
+    // Render AI responses as Markdown.
+    // User messages remain plain text.
+    if (role === "assistant") {
+        messageContent.innerHTML = renderMarkdown(content);
+    } else {
+        messageContent.textContent = content;
+    }
 
     message.append(avatar, messageContent);
 
@@ -526,7 +633,6 @@ function addMessage(role, content) {
     chatContainer.scrollTop = chatContainer.scrollHeight;
 
     return messageContent;
-
 }
 
 
@@ -571,6 +677,7 @@ function saveCurrentConversation() {
 
     if (existing) {
         existing.history = [...chatHistory];
+
         saveConversations();
     }
 
@@ -602,7 +709,6 @@ function openConversation(chatId) {
         showWelcome();
 
         return;
-
     }
 
     for (const item of chatHistory) {
@@ -647,7 +753,7 @@ async function sendMessage() {
 
         addHistoryItem(message, currentChatId);
 
-        // Save the new conversation title immediately.
+        // Save new conversation title immediately.
         saveConversations();
 
     }
@@ -749,7 +855,7 @@ async function sendMessage() {
 
         // Clear Thinking text
 
-        aiMessage.textContent = "";
+        aiMessage.innerHTML = "";
 
         aiMessage.classList.remove("typing");
 
@@ -777,9 +883,9 @@ async function sendMessage() {
             answer += chunk;
 
 
-            // Display response immediately
+            // Render Markdown while streaming
 
-            aiMessage.textContent = answer;
+            aiMessage.innerHTML = renderMarkdown(answer);
 
 
             // Auto scroll
@@ -799,7 +905,7 @@ async function sendMessage() {
         // SAVE COMPLETED CONVERSATION
         // =====================================
 
-        aiMessage.textContent = answer;
+        aiMessage.innerHTML = renderMarkdown(answer);
 
         chatHistory.push(
 
@@ -873,7 +979,10 @@ function startNewChat() {
 }
 
 
-// Restore saved conversations when the page loads.
+// =====================================
+// RESTORE SAVED CONVERSATIONS
+// =====================================
+
 restoreConversations();
 
 
@@ -921,6 +1030,3 @@ input.addEventListener("input", () => {
 newChatBtn.addEventListener("click", startNewChat);
 
 </script>
-
-</body>
-</html>
