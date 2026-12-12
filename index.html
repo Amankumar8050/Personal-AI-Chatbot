@@ -8,6 +8,7 @@
 
 <title>Personal AI Assistant</title>
 
+
 <style>
 
 /* =====================================
@@ -164,7 +165,7 @@ body {
     display: flex;
     align-items: flex-start;
     gap: 15px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
 .avatar {
@@ -185,9 +186,12 @@ body {
 }
 
 .message-content {
-    padding-top: 4px;
-    white-space: pre-wrap;
+    flex: 1;
+    min-width: 0;
+    padding-top: 0;
+    white-space: normal;
     overflow-wrap: anywhere;
+    line-height: 1.45;
 }
 
 .typing {
@@ -262,6 +266,88 @@ textarea::placeholder {
 
 
 /* =====================================
+   MARKDOWN RESPONSE - COMPACT DESIGN
+===================================== */
+
+.message-content p {
+    margin: 4px 0;
+    line-height: 1.45;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+    margin: 8px 0 4px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.message-content ul,
+.message-content ol {
+    margin: 3px 0;
+    padding-left: 22px;
+}
+
+.message-content li {
+    margin: 2px 0;
+    padding: 0;
+    line-height: 1.45;
+}
+
+.message-content li p {
+    margin: 0;
+}
+
+.message-content li ul,
+.message-content li ol {
+    margin: 2px 0;
+}
+
+.message-content strong {
+    font-weight: 700;
+}
+
+.message-content code {
+    background: #333;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.message-content pre {
+    background: #111;
+    padding: 10px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 6px 0;
+}
+
+.message-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.message-content a {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+.message-content blockquote {
+    border-left: 3px solid #777;
+    padding-left: 10px;
+    margin: 6px 0;
+    color: #bbb;
+}
+
+.message-content hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 8px 0;
+}
+
+
+/* =====================================
    RESPONSIVE DESIGN
 ===================================== */
 
@@ -285,6 +371,7 @@ textarea::placeholder {
 
     .message {
         gap: 10px;
+        margin-bottom: 20px;
     }
 
     .input-area {
@@ -293,153 +380,8 @@ textarea::placeholder {
 
 }
 
-
-/* =====================================
-   MARKDOWN RESPONSE STYLING
-===================================== */
-
-.message-content {
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-/* Headings */
-.message-content h1,
-.message-content h2,
-.message-content h3 {
-    margin: 16px 0 10px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-/* Paragraphs */
-.message-content p {
-    margin: 8px 0;
-}
-
-/* Bold text */
-.message-content strong {
-    font-weight: 700;
-}
-
-/* Lists */
-.message-content ul,
-.message-content ol {
-    padding-left: 25px;
-    margin: 10px 0;
-}
-
-.message-content li {
-    margin: 5px 0;
-}
-
-/* Inline code */
-.message-content code {
-    background: #333;
-    padding: 3px 6px;
-    border-radius: 4px;
-    font-family: monospace;
-    font-size: 0.9em;
-}
-
-/* Code blocks */
-.message-content pre {
-    background: #111;
-    padding: 14px;
-    border-radius: 8px;
-    overflow-x: auto;
-    margin: 12px 0;
-}
-
-.message-content pre code {
-    background: transparent;
-    padding: 0;
-}
-
-/* Links */
-.message-content a {
-    color: #60a5fa;
-    text-decoration: underline;
-}
-
-/* Blockquotes */
-.message-content blockquote {
-    border-left: 3px solid #777;
-    padding-left: 12px;
-    margin: 12px 0;
-    color: #bbb;
-}
-
-/* Horizontal line */
-.message-content hr {
-    border: none;
-    border-top: 1px solid #444;
-    margin: 15px 0;
-}
-
-/* =====================================
-   COMPACT MARKDOWN SPACING
-===================================== */
-
-/* Overall message */
-.message-content {
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-}
-
-/* Paragraph spacing */
-.message-content p {
-    margin: 5px 0;
-    line-height: 1.55;
-}
-
-/* Headings */
-.message-content h1,
-.message-content h2,
-.message-content h3 {
-    margin: 12px 0 6px;
-    line-height: 1.4;
-}
-
-/* Lists */
-.message-content ul,
-.message-content ol {
-    margin: 5px 0;
-    padding-left: 24px;
-}
-
-/* List items */
-.message-content li {
-    margin: 3px 0;
-    padding: 0;
-    line-height: 1.55;
-}
-
-/* Remove extra spacing from paragraphs inside lists */
-.message-content li p {
-    margin: 0;
-}
-
-/* Nested lists */
-.message-content li ul,
-.message-content li ol {
-    margin: 3px 0;
-}
-
-/* Code blocks */
-.message-content pre {
-    margin: 8px 0;
-    padding: 12px;
-}
-
-/* Blockquotes */
-.message-content blockquote {
-    margin: 8px 0;
-    padding-left: 12px;
-}
-
-
 </style>
+
 </head>
 
 
