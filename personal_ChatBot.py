@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 from groq import Groq
 import json
 
@@ -13,7 +14,10 @@ if not my_api_keys:
 client = Groq(api_key = my_api_keys)
 
 # Load personal profile
-with open("profile.json", "r", encoding="utf-8") as file:
+BASE_DIR = Path(__file__).resolve().parent
+PROFILE_PATH = BASE_DIR / "profile.json"
+
+with open(PROFILE_PATH, "r", encoding="utf-8") as file:
     profile = json.load(file)
 
 model = "openai/gpt-oss-120b"
