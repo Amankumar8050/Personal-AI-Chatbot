@@ -4,7 +4,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 # Import original LLM configuration
-from personal_ChatBot import client, model, system_prompt
+from personal_ChatBot import client, model, system_prompt 
 
 
 # Initialize FastAPI

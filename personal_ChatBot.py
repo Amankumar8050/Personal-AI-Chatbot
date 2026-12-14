@@ -12,6 +12,7 @@ if not my_api_keys:
     raise ValueError("api missing")
 
 client = Groq(api_key = my_api_keys)
+model = "openai/gpt-oss-120b"
 
 # Load personal profile
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,9 +20,6 @@ PROFILE_PATH = BASE_DIR / "profile.json"
 
 with open(PROFILE_PATH, "r", encoding="utf-8") as file:
     profile = json.load(file)
-
-model = "openai/gpt-oss-120b"
-
 
 
 
