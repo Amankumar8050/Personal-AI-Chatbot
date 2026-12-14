@@ -1,1035 +1,875 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>Aman's Personal AI Assistant</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111318;
+      --panel: #171a21;
+      --panel-2: #1d222b;
+      --surface: #252b36;
+      --surface-hover: #303846;
+      --border: #303744;
+      --text: #edf0f6;
+      --muted: #9ba5b5;
+      --accent: #8ab4ff;
+      --accent-strong: #477fe0;
+      --danger: #ff8d8d;
+      --success: #8bd6ae;
+      --sidebar-width: 270px;
+    }
 
-<title>Personal AI Assistant</title>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
 
-
-<style>
-
-/* =====================================
-   GLOBAL STYLING
-===================================== */
-
-:root {
-    color-scheme: dark;
-    --bg: #212121;
-    --panel: #171717;
-    --surface: #303030;
-    --border: #444;
-    --text: #eee;
-    --muted: #999;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    height: 100vh;
-    overflow: hidden;
-}
-
-.app {
-    display: flex;
-    height: 100vh;
-}
-
-
-/* =====================================
-   SIDEBAR
-===================================== */
-
-.sidebar {
-    width: 260px;
-    background: var(--panel);
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    padding: 12px 8px 25px;
-}
-
-.new-chat {
-    background: transparent;
-    color: white;
-    border: 1px solid var(--border);
-    padding: 13px;
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: left;
-    font-size: 14px;
-}
-
-.new-chat:hover,
-.history-item:hover {
-    background: var(--surface);
-}
-
-.history-title {
-    color: #888;
-    font-size: 12px;
-    margin: 25px 5px 12px;
-}
-
-#history {
-    overflow-y: auto;
-}
-
-.history-item {
-    padding: 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.sidebar-footer {
-    margin-top: auto;
-    padding: 12px;
-    border-top: 1px solid #333;
-    font-size: 13px;
-    color: #aaa;
-}
-
-
-/* =====================================
-   MAIN SECTION
-===================================== */
-
-.main {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.header {
-    min-height: 65px;
-    border-bottom: 1px solid #333;
-    display: flex;
-    align-items: center;
-    padding: 0 25px;
-    font-weight: bold;
-}
-
-
-/* =====================================
-   CHAT AREA
-===================================== */
-
-.chat-container {
-    flex: 1;
-    overflow-y: auto;
-    padding: 30px 20px;
-}
-
-.welcome {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 15px;
-}
-
-.welcome h1 {
-    font-size: 32px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.message {
-    max-width: 780px;
-    margin: 0 auto 28px;
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    line-height: 1.6;
-}
-
-.avatar {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    background: #444;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.user-message .avatar {
-    background: #315c9b;
-}
-
-.message-content {
-    flex: 1;
-    min-width: 0;
-    padding-top: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    line-height: 1.45;
-}
-
-.typing {
-    color: var(--muted);
-}
-
-
-/* =====================================
-   INPUT SECTION
-===================================== */
-
-.input-area {
-    padding: 20px;
-}
-
-.input-box {
-    max-width: 800px;
-    margin: auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 12px 15px;
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-}
-
-textarea {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    resize: none;
-    color: white;
-    font-family: inherit;
-    font-size: 15px;
-    padding: 8px 0;
-    max-height: 150px;
-}
-
-textarea::placeholder {
-    color: #888;
-}
-
-.send-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    border: none;
-    background: white;
-    color: black;
-    font-size: 22px;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.send-btn:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.send-btn:hover:not(:disabled) {
-    background: #ddd;
-}
-
-.footer-text {
-    text-align: center;
-    color: #777;
-    font-size: 11px;
-    margin-top: 12px;
-}
-
-
-/* =====================================
-   MARKDOWN RESPONSE - COMPACT DESIGN
-===================================== */
-
-.message-content p {
-    margin: 4px 0;
-    line-height: 1.45;
-}
-
-.message-content h1,
-.message-content h2,
-.message-content h3 {
-    margin: 8px 0 4px;
-    line-height: 1.3;
-    font-weight: 700;
-}
-
-.message-content ul,
-.message-content ol {
-    margin: 3px 0;
-    padding-left: 22px;
-}
-
-.message-content li {
-    margin: 2px 0;
-    padding: 0;
-    line-height: 1.45;
-}
-
-.message-content li p {
-    margin: 0;
-}
-
-.message-content li ul,
-.message-content li ol {
-    margin: 2px 0;
-}
-
-.message-content strong {
-    font-weight: 700;
-}
-
-.message-content code {
-    background: #333;
-    padding: 2px 5px;
-    border-radius: 4px;
-    font-family: monospace;
-    font-size: 0.9em;
-}
-
-.message-content pre {
-    background: #111;
-    padding: 10px;
-    border-radius: 8px;
-    overflow-x: auto;
-    margin: 6px 0;
-}
-
-.message-content pre code {
-    background: transparent;
-    padding: 0;
-}
-
-.message-content a {
-    color: #60a5fa;
-    text-decoration: underline;
-}
-
-.message-content blockquote {
-    border-left: 3px solid #777;
-    padding-left: 10px;
-    margin: 6px 0;
-    color: #bbb;
-}
-
-.message-content hr {
-    border: none;
-    border-top: 1px solid #444;
-    margin: 8px 0;
-}
-
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
-
-@media(max-width: 650px) {
+    .app {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
 
     .sidebar {
-        display: none;
+      width: var(--sidebar-width);
+      flex: 0 0 var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 20px 14px 14px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 9px 22px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 11px;
+      color: #101827;
+      background: linear-gradient(135deg, #b7d3ff, #6d9df2);
+      font-size: 19px;
+    }
+    .new-chat {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .new-chat:hover, .history-item:hover { background: var(--surface-hover); }
+    .history-heading {
+      margin: 25px 9px 10px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    #history { min-height: 0; overflow-y: auto; }
+    .history-item {
+      width: 100%;
+      display: block;
+      margin: 3px 0;
+      padding: 10px 11px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-size: 13px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .history-item.active { background: var(--surface); }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 9px 4px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
     }
 
-    .header {
-        padding: 0 15px;
+    .main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
     }
+    .topbar {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 19, 24, .92);
+    }
+    .topbar-title { font-size: 14px; font-weight: 650; }
+    .topbar-subtitle { margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      cursor: pointer;
+    }
+    .connection-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+    .status-dot.offline { background: var(--danger); }
 
     .chat-container {
-        padding: 20px 12px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 32px 22px 24px;
+      scroll-behavior: smooth;
     }
-
-    .welcome h1 {
-        font-size: 24px;
+    .chat-inner { width: 100%; max-width: 850px; margin: 0 auto; }
+    .welcome {
+      min-height: min(62vh, 590px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 30px 10px;
+      text-align: center;
     }
+    .welcome-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      margin-bottom: 5px;
+      border: 1px solid #3b4c68;
+      border-radius: 19px;
+      background: #202b3d;
+      color: #b8d2ff;
+      font-size: 28px;
+    }
+    .welcome h1 { margin: 0; font-size: clamp(25px, 4vw, 36px); letter-spacing: -1.1px; }
+    .welcome p { max-width: 440px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .suggestion {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--panel);
+      color: #cbd4e2;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .suggestion:hover { background: var(--surface-hover); }
 
     .message {
-        gap: 10px;
-        margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin: 0 auto 25px;
+      max-width: 820px;
+      line-height: 1.65;
     }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      color: #dce7f8;
+      font-size: 10px;
+      font-weight: 750;
+    }
+    .user-message .avatar { background: #263b5c; border-color: #385780; }
+    .message-body { flex: 1; min-width: 0; }
+    .message-label { margin: 1px 0 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .message-content { overflow-wrap: anywhere; font-size: 14px; }
+    .message-content p { margin: 5px 0; }
+    .message-content h1, .message-content h2, .message-content h3 { margin: 12px 0 6px; line-height: 1.3; }
+    .message-content ul, .message-content ol { margin: 6px 0; padding-left: 23px; }
+    .message-content li { margin: 3px 0; }
+    .message-content code { padding: 2px 5px; border-radius: 5px; background: #252c38; font-family: ui-monospace, monospace; font-size: .9em; }
+    .message-content pre { max-width: 100%; overflow-x: auto; padding: 13px; border: 1px solid var(--border); border-radius: 10px; background: #0d1015; }
+    .message-content pre code { padding: 0; background: transparent; }
+    .message-content a { color: var(--accent); }
+    .message-content blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #64748b; color: #bdc6d4; }
+    .message-content hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+    .message-state { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .message-state.error { color: var(--danger); }
+    .message-actions { display: flex; gap: 8px; margin-top: 9px; }
+    .retry-btn {
+      padding: 7px 11px;
+      border: 1px solid #765050;
+      border-radius: 8px;
+      background: #382326;
+      color: #ffc1c1;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .retry-btn:hover { background: #4a2b30; }
+    .typing-dots { color: var(--muted); letter-spacing: 2px; }
 
     .input-area {
-        padding: 12px;
+      flex: 0 0 auto;
+      padding: 13px 22px max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--bg) 18%);
+    }
+    .input-wrap { width: 100%; max-width: 850px; margin: 0 auto; }
+    .input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 10px 11px 10px 16px;
+      border: 1px solid #3a4351;
+      border-radius: 17px;
+      background: var(--panel-2);
+      box-shadow: 0 8px 28px rgba(0,0,0,.16);
+    }
+    textarea {
+      width: 100%;
+      min-width: 0;
+      max-height: 160px;
+      min-height: 27px;
+      resize: none;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    textarea::placeholder { color: #8792a3; }
+    .send-btn {
+      width: 37px;
+      height: 37px;
+      flex: 0 0 37px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 11px;
+      background: #e8eef9;
+      color: #151b26;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .send-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .footer-text { margin: 9px 4px 0; color: #788394; text-align: center; font-size: 10px; }
+
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      background: rgba(0,0,0,.58);
     }
 
-}
-
-</style>
-
+    @media (max-width: 760px) {
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(290px, 84vw);
+        height: 100vh;
+        height: 100dvh;
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+        box-shadow: 15px 0 40px rgba(0,0,0,.28);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-backdrop.show { display: block; }
+      .menu-btn { display: block; }
+      .topbar { min-height: 58px; padding: 0 13px; }
+      .chat-container { padding: 22px 14px 18px; }
+      .input-area { padding: 10px 12px max(12px, env(safe-area-inset-bottom)); }
+      .message { gap: 9px; margin-bottom: 22px; }
+      .avatar { width: 29px; height: 29px; flex-basis: 29px; border-radius: 9px; }
+      .message-content { font-size: 13.5px; }
+      .welcome { min-height: 100%; }
+      .connection-status { font-size: 0; gap: 0; }
+      .status-dot { width: 8px; height: 8px; }
+    }
+    @media (max-width: 380px) {
+      .welcome h1 { font-size: 25px; }
+      .suggestion { font-size: 11px; }
+      .footer-text { font-size: 9px; }
+    }
+  </style>
 </head>
-
-
 <body>
+  <div class="app">
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
-<div class="app">
-
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar">
-
-        <div class="logo">✦ Personal AI</div>
-
-        <button class="new-chat" id="newChat">
-            ＋ New Chat
-        </button>
-
-        <div class="history-title">
-            RECENT CHATS
-        </div>
-
-        <div id="history"></div>
-
-        <div class="sidebar-footer">
-            Personal AI Assistant
-        </div>
-
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>Personal AI</span></div>
+      <button class="new-chat" id="newChat" type="button"><span>＋</span> New chat</button>
+      <div class="history-heading">RECENT CHATS</div>
+      <div id="history" aria-label="Recent conversations"></div>
+      <div class="sidebar-footer">Aman's Personal AI Portfolio Assistant</div>
     </aside>
 
-
-    <!-- MAIN CHAT -->
-
     <main class="main">
-
-        <header class="header">
-            Personal AI Assistant
-        </header>
-
-        <section class="chat-container" id="chatContainer">
-
-            <div class="welcome" id="welcome">
-
-                <h1>How can I help you?</h1>
-
-                <p>
-                    Ask me anything about my professional profile.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- INPUT AREA -->
-
-        <footer class="input-area">
-
-            <div class="input-box">
-
-                <textarea
-                    id="userInput"
-                    rows="1"
-                    placeholder="Message Personal AI..."
-                ></textarea>
-
-                <button
-                    class="send-btn"
-                    id="sendBtn"
-                    aria-label="Send message"
-                >
-                    ↑
-                </button>
-
-            </div>
-
-            <p class="footer-text">
-                AI-generated responses may contain inaccuracies.
-            </p>
-
-        </footer>
-
-    </main>
-
-</div>
-
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-
-<script>
-"use strict";
-
-// =====================================
-// BACKEND CONFIGURATION
-// =====================================
-
-const API_URL = "https://personal-ai-chatbot-at5e.vercel.app/chat";
-
-
-// =====================================
-// DOM ELEMENTS
-// =====================================
-
-const input = document.getElementById("userInput");
-const sendBtn = document.getElementById("sendBtn");
-const chatContainer = document.getElementById("chatContainer");
-const newChatBtn = document.getElementById("newChat");
-const historyContainer = document.getElementById("history");
-
-
-// =====================================
-// CHAT VARIABLES
-// =====================================
-
-let chatHistory = [];
-let isLoading = false;
-let currentChatId = null;
-
-const STORAGE_KEY = "personal_ai_conversations";
-
-let conversations = [];
-
-
-// =====================================
-// MARKDOWN CONFIGURATION
-// =====================================
-
-marked.setOptions({
-    breaks: true,
-    gfm: true
-});
-
-function renderMarkdown(content) {
-    const html = marked.parse(content);
-    return DOMPurify.sanitize(html);
-}
-
-
-// =====================================
-// PERSISTENT CHAT STORAGE
-// =====================================
-
-function loadConversations() {
-    try {
-        const savedChats = localStorage.getItem(STORAGE_KEY);
-
-        if (!savedChats) return [];
-
-        const parsedChats = JSON.parse(savedChats);
-
-        if (!Array.isArray(parsedChats)) return [];
-
-        return parsedChats.filter(conversation =>
-            conversation &&
-            typeof conversation.id === "string" &&
-            typeof conversation.title === "string" &&
-            Array.isArray(conversation.history)
-        );
-
-    } catch (error) {
-        console.error("Unable to load saved conversations:", error);
-        return [];
-    }
-}
-
-
-function saveConversations() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(conversations)
-        );
-
-    } catch (error) {
-        console.error("Unable to save conversations:", error);
-
-        alert(
-            "Chat history could not be saved. Browser storage may be full or unavailable."
-        );
-    }
-}
-
-
-function restoreConversations() {
-    conversations = loadConversations();
-
-    historyContainer.innerHTML = "";
-
-    // Keep newest conversations at the top.
-    [...conversations].reverse().forEach(conversation => {
-        addHistoryItem(conversation.title, conversation.id);
-    });
-}
-
-
-// =====================================
-// WELCOME SCREEN
-// =====================================
-
-function showWelcome() {
-
-    chatContainer.innerHTML = `
-        <div class="welcome" id="welcome">
-            <h1>How can I help you?</h1>
-            <p>Ask me anything about my professional profile.</p>
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open chat history">☰</button>
+        <div>
+          <div class="topbar-title">Aman's Personal AI Assistant</div>
+          <div class="topbar-subtitle">Professional profile · Skills · Projects · Experience</div>
         </div>
-    `;
+        <div class="connection-status" title="Network status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Online</span>
+        </div>
+      </header>
 
-}
+      <section class="chat-container" id="chatContainer" aria-live="polite">
+        <div class="chat-inner" id="chatInner"></div>
+      </section>
 
+      <footer class="input-area">
+        <div class="input-wrap">
+          <div class="input-box">
+            <textarea id="userInput" rows="1" placeholder="Message Personal AI..." aria-label="Write your message"></textarea>
+            <button class="send-btn" id="sendBtn" type="button" aria-label="Send message">↑</button>
+          </div>
+          <p class="footer-text">AI-generated responses may contain inaccuracies.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
 
-// =====================================
-// DISPLAY MESSAGE
-// =====================================
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script>
+    "use strict";
 
-function addMessage(role, content) {
+    // Keep this URL pointed at your deployed FastAPI backend.
+    const API_URL = "https://personal-ai-chatbot-at5e.vercel.app/chat";
+    const STORAGE_KEY = "personal_ai_conversations_v2";
 
-    const welcome = document.getElementById("welcome");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatContainer = document.getElementById("chatContainer");
+    const chatInner = document.getElementById("chatInner");
+    const newChatBtn = document.getElementById("newChat");
+    const historyContainer = document.getElementById("history");
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileBackdrop = document.getElementById("mobileBackdrop");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
 
-    if (welcome) {
-        welcome.remove();
+    let conversations = [];
+    let currentChatId = null;
+    let isLoading = false;
+    let activeAbortController = null;
+
+    marked.setOptions({ breaks: true, gfm: true });
+
+    function createId() {
+      return (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     }
 
-    const message = document.createElement("div");
-
-    message.className = `message ${role}-message`;
-
-    const avatar = document.createElement("div");
-
-    avatar.className = "avatar";
-
-    avatar.textContent = role === "user" ? "YOU" : "AI";
-
-    const messageContent = document.createElement("div");
-
-    messageContent.className = "message-content";
-
-    // Render AI responses as Markdown.
-    // User messages remain plain text.
-    if (role === "assistant") {
-        messageContent.innerHTML = renderMarkdown(content);
-    } else {
-        messageContent.textContent = content;
+    function renderMarkdown(content) {
+      return DOMPurify.sanitize(marked.parse(content || ""));
     }
 
-    message.append(avatar, messageContent);
-
-    chatContainer.appendChild(message);
-
-    chatContainer.scrollTop = chatContainer.scrollHeight;
-
-    return messageContent;
-}
-
-
-// =====================================
-// SIDEBAR CHAT HISTORY
-// =====================================
-
-function addHistoryItem(title, chatId) {
-
-    const item = document.createElement("div");
-
-    item.className = "history-item";
-
-    item.textContent = title.length > 28
-        ? title.slice(0, 28) + "…"
-        : title;
-
-    item.title = title;
-
-    item.addEventListener("click", () => {
-        openConversation(chatId);
-    });
-
-    historyContainer.prepend(item);
-
-}
-
-
-// =====================================
-// SAVE CONVERSATION
-// =====================================
-
-function saveCurrentConversation() {
-
-    if (!currentChatId || chatHistory.length === 0) {
-        return;
+    function currentConversation() {
+      return conversations.find(chat => chat.id === currentChatId) || null;
     }
 
-    const existing = conversations.find(
-        c => c.id === currentChatId
-    );
-
-    if (existing) {
-        existing.history = [...chatHistory];
-
-        saveConversations();
+    function saveConversations() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
+      } catch (error) {
+        console.error("Could not save conversations:", error);
+        showToast("Your browser could not save this chat. Check available storage.");
+      }
     }
 
-}
-
-
-// =====================================
-// OPEN PREVIOUS CONVERSATION
-// =====================================
-
-function openConversation(chatId) {
-
-    if (isLoading) return;
-
-    const conversation = conversations.find(
-        c => c.id === chatId
-    );
-
-    if (!conversation) return;
-
-    currentChatId = chatId;
-
-    chatHistory = [...conversation.history];
-
-    chatContainer.innerHTML = "";
-
-    if (chatHistory.length === 0) {
-
-        showWelcome();
-
-        return;
-    }
-
-    for (const item of chatHistory) {
-
-        addMessage(item.role, item.content);
-
-    }
-
-}
-
-
-// =====================================
-// SEND MESSAGE WITH STREAMING
-// =====================================
-
-async function sendMessage() {
-
-    const message = input.value.trim();
-
-    if (!message || isLoading) return;
-
-
-    // Create new conversation if required
-
-    if (!currentChatId) {
-
-        currentChatId = (
-            crypto.randomUUID
-                ? crypto.randomUUID()
-                : String(Date.now())
+    function loadConversations() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(chat =>
+          chat && typeof chat.id === "string" &&
+          typeof chat.title === "string" &&
+          Array.isArray(chat.messages) &&
+          Array.isArray(chat.history)
         );
-
-        conversations.push({
-
-            id: currentChatId,
-
-            title: message,
-
-            history: []
-
-        });
-
-        addHistoryItem(message, currentChatId);
-
-        // Save new conversation title immediately.
-        saveConversations();
-
+      } catch (error) {
+        console.error("Could not restore conversations:", error);
+        return [];
+      }
     }
 
-
-    isLoading = true;
-
-    sendBtn.disabled = true;
-
-
-    // Save previous completed history
-
-    const previousHistory = [...chatHistory];
-
-
-    // Display user message
-
-    addMessage("user", message);
-
-    input.value = "";
-
-    input.style.height = "auto";
-
-
-    // Create AI response bubble
-
-    const aiMessage = addMessage("assistant", "Thinking...");
-
-    aiMessage.classList.add("typing");
-
-
-    let answer = "";
-
-
-    try {
-
-        // =====================================
-        // SEND REQUEST TO FASTAPI
-        // =====================================
-
-        const response = await fetch(API_URL, {
-
-            method: "POST",
-
-            headers: {
-
-                "Content-Type": "application/json"
-
-            },
-
-            body: JSON.stringify({
-
-                message: message,
-
-                history: previousHistory
-
-            })
-
+    function showToast(message) {
+      let toast = document.getElementById("toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        Object.assign(toast.style, {
+          position: "fixed", left: "50%", bottom: "90px", transform: "translateX(-50%)",
+          zIndex: "50", maxWidth: "min(90vw, 480px)", padding: "10px 14px",
+          border: "1px solid #465064", borderRadius: "10px", background: "#202733",
+          color: "#edf0f6", fontSize: "12px", boxShadow: "0 8px 25px #0008"
         });
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.hidden = false;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => { toast.hidden = true; }, 3500);
+    }
 
+    function setNetworkStatus() {
+      const online = navigator.onLine;
+      statusDot.classList.toggle("offline", !online);
+      statusText.textContent = online ? "Online" : "Offline";
+    }
 
-        // =====================================
-        // HANDLE BACKEND ERRORS
-        // =====================================
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      mobileBackdrop.classList.remove("show");
+    }
+
+    function openSidebar() {
+      sidebar.classList.add("open");
+      mobileBackdrop.classList.add("show");
+    }
+
+    function renderWelcome() {
+      chatInner.innerHTML = `
+        <div class="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>How can I help you?</h1>
+          <p>Ask me about Aman's education, technical skills, projects and professional experience.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button">Tell me about yourself</button>
+            <button class="suggestion" type="button">What are your technical skills?</button>
+            <button class="suggestion" type="button">Tell me about your projects</button>
+          </div>
+        </div>`;
+      chatInner.querySelectorAll(".suggestion").forEach(button => {
+        button.addEventListener("click", () => {
+          input.value = button.textContent;
+          sendMessage();
+        });
+      });
+    }
+
+    function renderMessage(message) {
+      const wrapper = document.createElement("article");
+      wrapper.className = `message ${message.role === "user" ? "user-message" : "assistant-message"}`;
+      wrapper.dataset.messageId = message.id;
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = message.role === "user" ? "YOU" : "AI";
+
+      const body = document.createElement("div");
+      body.className = "message-body";
+      const label = document.createElement("div");
+      label.className = "message-label";
+      label.textContent = message.role === "user" ? "You" : "Aman's AI Assistant";
+
+      const content = document.createElement("div");
+      content.className = "message-content";
+      if (message.role === "assistant") content.innerHTML = renderMarkdown(message.content);
+      else content.textContent = message.content;
+
+      body.append(label, content);
+
+      if (message.status === "streaming") {
+        const state = document.createElement("div");
+        state.className = "message-state";
+        state.textContent = message.content ? "Generating response…" : "Thinking…";
+        body.appendChild(state);
+      }
+
+      if (message.status === "failed") {
+        const state = document.createElement("div");
+        state.className = "message-state error";
+        state.textContent = message.error || "The connection was interrupted. Your message is saved.";
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "retry-btn";
+        retry.textContent = "↻ Retry response";
+        retry.addEventListener("click", () => retryPending(message.id));
+        actions.appendChild(retry);
+        body.append(state, actions);
+      }
+
+      wrapper.append(avatar, body);
+      chatInner.appendChild(wrapper);
+      return { wrapper, content: content, body };
+    }
+
+    function renderCurrentConversation() {
+      chatInner.innerHTML = "";
+      const conversation = currentConversation();
+      if (!conversation || conversation.messages.length === 0) {
+        renderWelcome();
+        return;
+      }
+      conversation.messages.forEach(renderMessage);
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function renderHistory() {
+      historyContainer.innerHTML = "";
+      [...conversations].reverse().forEach(chat => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `history-item${chat.id === currentChatId ? " active" : ""}`;
+        button.textContent = chat.title.length > 34 ? `${chat.title.slice(0, 34)}…` : chat.title;
+        button.title = chat.title;
+        button.addEventListener("click", () => {
+          if (isLoading) return;
+          currentChatId = chat.id;
+          renderCurrentConversation();
+          renderHistory();
+          closeSidebar();
+        });
+        historyContainer.appendChild(button);
+      });
+    }
+
+    function createConversation(firstMessage) {
+      const chat = {
+        id: createId(),
+        title: firstMessage.slice(0, 60),
+        history: [],
+        messages: [],
+        pending: null,
+        updatedAt: Date.now()
+      };
+      conversations.push(chat);
+      currentChatId = chat.id;
+      saveConversations();
+      renderHistory();
+      return chat;
+    }
+
+    function persistCurrentChat() {
+      const chat = currentConversation();
+      if (!chat) return;
+      chat.updatedAt = Date.now();
+      saveConversations();
+      renderHistory();
+    }
+
+    function appendMessage(role, content, extra = {}) {
+      const chat = currentConversation();
+      const message = { id: createId(), role, content, ...extra };
+      chat.messages.push(message);
+      persistCurrentChat();
+      const welcome = chatInner.querySelector(".welcome");
+      if (welcome) chatInner.innerHTML = "";
+      renderMessage(message);
+      scrollToBottom();
+      return message;
+    }
+
+    function updateRenderedAssistant(messageId, content, status, errorText = "") {
+      const chat = currentConversation();
+      const message = chat?.messages.find(item => item.id === messageId);
+      if (!message) return;
+      message.content = content;
+      message.status = status;
+      if (errorText) message.error = errorText;
+      else delete message.error;
+      persistCurrentChat();
+
+      const articles = [...chatInner.querySelectorAll(".message")];
+      const target = articles.find(article => article.dataset.messageId === messageId);
+      if (target) {
+        target.remove();
+      }
+      const rendered = renderMessage(message);
+      rendered.wrapper.dataset.messageId = messageId;
+      scrollToBottom();
+    }
+
+    async function requestAssistantResponse(chat, pending) {
+      if (isLoading) return;
+      if (!navigator.onLine) {
+        pending.status = "failed";
+        pending.error = "You appear to be offline. Reconnect and retry your message.";
+        const assistant = chat.messages.find(item => item.id === pending.assistantMessageId);
+        if (assistant) {
+          assistant.status = "failed";
+          assistant.error = pending.error;
+        }
+        chat.pending = pending;
+        saveConversations();
+        if (chat.id === currentChatId) renderCurrentConversation();
+        return;
+      }
+
+      isLoading = true;
+      sendBtn.disabled = true;
+      pending.status = "streaming";
+      pending.error = "";
+      const assistantMessage = chat.messages.find(item => item.id === pending.assistantMessageId);
+      if (assistantMessage) {
+        assistantMessage.status = "streaming";
+        assistantMessage.error = "";
+        assistantMessage.content = "";
+      }
+      chat.pending = pending;
+      saveConversations();
+      if (chat.id === currentChatId) renderCurrentConversation();
+
+      let answer = "";
+      activeAbortController = new AbortController();
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: pending.userText,
+            history: chat.history
+          }),
+          signal: activeAbortController.signal
+        });
 
         if (!response.ok) {
-
-            let detail = "";
-
-            try {
-
-                const errorData = await response.json();
-
-                detail = errorData.detail || "";
-
-            } catch (_) {}
-
-            throw new Error(
-                `Backend error ${response.status}: ${detail}`
-            );
-
+          let detail = "";
+          try {
+            const data = await response.json();
+            detail = data.detail || "";
+          } catch (_) {}
+          throw new Error(`Backend error ${response.status}${detail ? `: ${detail}` : ""}`);
         }
-
-
-        // =====================================
-        // GET STREAM READER
-        // =====================================
-
-        if (!response.body) {
-
-            throw new Error("Response stream is unavailable.");
-
-        }
+        if (!response.body) throw new Error("The server did not provide a response stream.");
 
         const reader = response.body.getReader();
-
         const decoder = new TextDecoder();
-
-
-        // Clear Thinking text
-
-        aiMessage.innerHTML = "";
-
-        aiMessage.classList.remove("typing");
-
-
-        // =====================================
-        // READ STREAM CHUNKS
-        // =====================================
-
         while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          answer += decoder.decode(value, { stream: true });
 
-            const { value, done } = await reader.read();
+          if (assistantMessage) {
+            assistantMessage.content = answer;
+            assistantMessage.status = "streaming";
+          }
+          // Save partial output continuously so a refresh does not erase it.
+          chat.pending = pending;
+          saveConversations();
 
-            if (done) break;
-
-
-            // Convert bytes into readable text
-
-            const chunk = decoder.decode(value, {
-                stream: true
-            });
-
-
-            // Combine incoming chunks
-
-            answer += chunk;
-
-
-            // Render Markdown while streaming
-
-            aiMessage.innerHTML = renderMarkdown(answer);
-
-
-            // Auto scroll
-
-            chatContainer.scrollTop =
-                chatContainer.scrollHeight;
-
+          if (chat.id === currentChatId) {
+            const article = [...chatInner.querySelectorAll(".message")].find(el => el.dataset.messageId === pending.assistantMessageId);
+            if (article) {
+              const contentEl = article.querySelector(".message-content");
+              if (contentEl) contentEl.innerHTML = renderMarkdown(answer);
+              const stateEl = article.querySelector(".message-state");
+              if (stateEl) stateEl.textContent = "Generating response…";
+            }
+            scrollToBottom();
+          }
         }
-
-
-        // Decode remaining buffered text
-
         answer += decoder.decode();
 
+        if (!answer.trim()) throw new Error("The server returned an empty response.");
 
-        // =====================================
-        // SAVE COMPLETED CONVERSATION
-        // =====================================
-
-        aiMessage.innerHTML = renderMarkdown(answer);
-
-        chatHistory.push(
-
-            {
-                role: "user",
-
-                content: message
-            },
-
-            {
-                role: "assistant",
-
-                content: answer
-            }
-
+        chat.history.push(
+          { role: "user", content: pending.userText },
+          { role: "assistant", content: answer }
         );
+        if (assistantMessage) {
+          assistantMessage.content = answer;
+          assistantMessage.status = "complete";
+          delete assistantMessage.error;
+        }
+        chat.pending = null;
+        persistCurrentChat();
+        if (chat.id === currentChatId) renderCurrentConversation();
 
-        saveCurrentConversation();
-
-
-    }
-
-    catch (error) {
-
-        console.error("Streaming Error:", error);
-
-        aiMessage.classList.remove("typing");
-
-        aiMessage.textContent =
-            "Something went wrong: " + error.message;
-
-    }
-
-
-    finally {
-
+      } catch (error) {
+        console.error("Chat request failed:", error);
+        pending.status = "failed";
+        pending.error = error.name === "AbortError"
+          ? "The request was interrupted. Your message is saved; you can retry."
+          : `Could not complete the response: ${error.message}. Your message is saved.`;
+        chat.pending = pending;
+        if (assistantMessage) {
+          assistantMessage.content = answer;
+          assistantMessage.status = "failed";
+          assistantMessage.error = pending.error;
+        }
+        saveConversations();
+        if (chat.id === currentChatId) renderCurrentConversation();
+      } finally {
         isLoading = false;
-
+        activeAbortController = null;
         sendBtn.disabled = false;
-
-        input.focus();
-
-        chatContainer.scrollTop =
-            chatContainer.scrollHeight;
-
+        if (chat.id === currentChatId) input.focus();
+      }
     }
 
-}
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text || isLoading) return;
 
+      let chat = currentConversation();
+      if (!chat) chat = createConversation(text);
 
-// =====================================
-// START NEW CHAT
-// =====================================
+      const userMessage = {
+        id: createId(),
+        role: "user",
+        content: text,
+        status: "complete"
+      };
+      const assistantMessage = {
+        id: createId(),
+        role: "assistant",
+        content: "",
+        status: "streaming"
+      };
+      const pending = {
+        userText: text,
+        userMessageId: userMessage.id,
+        assistantMessageId: assistantMessage.id,
+        status: "streaming",
+        error: ""
+      };
 
-function startNewChat() {
+      chat.messages.push(userMessage, assistantMessage);
+      chat.pending = pending;
+      input.value = "";
+      input.style.height = "auto";
+      persistCurrentChat();
+      renderCurrentConversation();
+      requestAssistantResponse(chat, pending);
+    }
 
-    if (isLoading) return;
+    function retryPending(assistantMessageId) {
+      if (isLoading) return;
+      const chat = currentConversation();
+      if (!chat || !chat.pending || chat.pending.assistantMessageId !== assistantMessageId) return;
+      requestAssistantResponse(chat, chat.pending);
+    }
 
-    saveCurrentConversation();
+    function startNewChat() {
+      if (isLoading) return;
+      currentChatId = null;
+      input.value = "";
+      input.style.height = "auto";
+      renderCurrentConversation();
+      renderHistory();
+      closeSidebar();
+      input.focus();
+    }
 
-    currentChatId = null;
+    function restoreSavedChats() {
+      conversations = loadConversations();
+      // A page refresh interrupts an in-flight fetch. Keep its partial text and offer retry.
+      conversations.forEach(chat => {
+        if (chat.pending) {
+          chat.pending.status = "failed";
+          chat.pending.error = "The page was refreshed before the response finished. Your message is saved; retry when ready.";
+          const assistant = chat.messages.find(item => item.id === chat.pending.assistantMessageId);
+          if (assistant) {
+            assistant.status = "failed";
+            assistant.error = chat.pending.error;
+          }
+        }
+      });
+      saveConversations();
+      currentChatId = conversations.length
+        ? [...conversations].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0].id
+        : null;
+      renderHistory();
+      renderCurrentConversation();
+    }
 
-    chatHistory = [];
-
-    showWelcome();
-
-    input.value = "";
-
-    input.focus();
-
-}
-
-
-// =====================================
-// RESTORE SAVED CONVERSATIONS
-// =====================================
-
-restoreConversations();
-
-
-// =====================================
-// EVENT LISTENERS
-// =====================================
-
-// Send button
-
-sendBtn.addEventListener("click", sendMessage);
-
-
-// Enter to send, Shift + Enter for new line
-
-input.addEventListener("keydown", event => {
-
-    if (
-        event.key === "Enter" &&
-        !event.shiftKey
-    ) {
-
+    sendBtn.addEventListener("click", sendMessage);
+    newChatBtn.addEventListener("click", startNewChat);
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
-
         sendMessage();
+      }
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+    });
+    menuBtn.addEventListener("click", openSidebar);
+    mobileBackdrop.addEventListener("click", closeSidebar);
+    window.addEventListener("online", setNetworkStatus);
+    window.addEventListener("offline", setNetworkStatus);
+    window.addEventListener("beforeunload", () => {
+      if (activeAbortController) activeAbortController.abort();
+    });
 
-    }
-
-});
-
-
-// Auto resize textarea
-
-input.addEventListener("input", () => {
-
-    input.style.height = "auto";
-
-    input.style.height =
-        Math.min(input.scrollHeight, 150) + "px";
-
-});
-
-
-// New chat button
-
-newChatBtn.addEventListener("click", startNewChat);
-
-</script>
+    setNetworkStatus();
+    restoreSavedChats();
+  </script>
+</body>
+</html>
