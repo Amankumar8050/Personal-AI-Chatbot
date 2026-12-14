@@ -1,3 +1,99 @@
+{
+  "personal_information": {
+    "name": "Aman Kumar"
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "degree_short": "B.Tech",
+      "branch": "Computer Science and Engineering (AI & ML)",
+      "college": "Government Engineering College Khagaria",
+      "university": "Bihar Engineering University, Patna",
+      "cgpa": 8.08,
+      "latest_completed_semester": "4th Semester",
+      "duration": "2025-2028",
+      "current_year": "3rd Year"
+    },
+    {
+      "degree": "Diploma",
+      "branch": "Computer Science Engineering",
+      "board": "State Board of Technical Education, Bihar (SBTE Bihar)",
+      "gpa": 8.48
+    }
+  ],
+  "skills": {
+    "programming_languages": [
+      "Python",
+      "Java",
+      "C",
+      "JavaScript"
+    ],
+    "web_development": [
+      "HTML",
+      "CSS",
+      "PHP"
+    ],
+    "ai_ml_and_llm": [
+      {
+        "name": "Generative AI / LLM Development",
+        "proficiency": "Learning"
+      },
+      "Pydantic",
+      "Prompt Engineering",
+      "Groq API",
+      "JSON",
+      "Tokenization"
+    ],
+    "other_technologies": [
+      "AWS fundamentals",
+      "Cloud Computing basics"
+    ]
+  },
+  "projects": [
+    {
+      "name": "Personal AI Portfolio Assistant",
+      "category": "Generative AI / LLM Application",
+      "description": "An AI-powered chatbot that represents my technical portfolio and answers questions about my education, skills, projects, experience, achievements, and certifications using structured profile data.",
+      "features": [
+        "Answers portfolio-related questions using profile data stored in JSON",
+        "LLM-powered responses using Groq API",
+        "FastAPI backend",
+        "Streaming chat responses",
+        "Responsive chat interface",
+        "Persistent chat history in the browser"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Groq API",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSON"
+      ],
+      "role": "Individual Developer",
+      "status": "Deployed",
+      "github": "https://github.com/Amankumar8050/Personal-AI-Chatbot",
+      "live_demo": "https://personal-ai-chatbot-hazel.vercel.app"
+    },
+    {
+      "name": "AI Resume Screening System",
+      "category": "Generative AI / LLM Application",
+      "description": "An AI-powered resume screening system that analyzes resumes, extracts candidate information and skills, and evaluates candidates against job requirements.",
+      "features": [
+        "Resume analysis",
+        "Candidate information extraction",
+        "Skills extraction",
+        "Candidate ranking based on job requirements",
+        "Structured JSON output",
+        "Pydantic validation"
+      ],
+      "technologies": [
+        "Python",
+        "Groq API",
+        "Pydantic",
+        "JSON"
+      ],
       "role": "Individual Developer",
       "status": "Completed",
       "github": "https://github.com/Amankumar8050/AI-Resume-Screening"
