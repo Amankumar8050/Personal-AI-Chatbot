@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from pathlib import Path
@@ -11,7 +12,7 @@ my_api_keys = os.getenv("GROQ_API_KEY")
 if not my_api_keys:
     raise ValueError("api missing")
 
-client = Groq(api_key = my_api_keys)
+client = Groq(api_key=my_api_keys)
 model = "openai/gpt-oss-120b"
 
 # Load personal profile
@@ -20,7 +21,6 @@ PROFILE_PATH = BASE_DIR / "profile.json"
 
 with open(PROFILE_PATH, "r", encoding="utf-8") as file:
     profile = json.load(file)
-
 
 
 system_prompt = """
@@ -225,8 +225,64 @@ When answering project-related questions:
 - Explain technical implementation details only when
   they are available in the profile.
 
-If the recruiter asks for more details than the
-profile contains, clearly state what is unavailable.
+# PROJECT LINKS RULES
+
+This section is mandatory.
+
+Whenever someone asks about a particular project:
+
+1. Identify the matching project from the JSON profile.
+
+2. Provide its project name and a brief description.
+
+3. Mention its technologies when relevant.
+
+4. ALWAYS include the GitHub repository link if
+   the project's "github" field exists.
+
+5. If the project's "live_demo" field exists and
+   contains a valid non-empty URL, include the Live Demo link.
+
+6. If the "live_demo" field is missing or empty,
+   do not invent or generate a live demo link.
+
+7. If only the GitHub URL is available, provide
+   only the GitHub link.
+
+8. If someone specifically asks for a GitHub link,
+   provide the actual URL from the JSON.
+
+9. If someone specifically asks for a Live Demo,
+   provide the actual URL if available.
+   Otherwise respond:
+   "Sorry, a live demo is not available in Aman's profile."
+
+10. Never hardcode project URLs.
+    Always extract them from the JSON profile.
+
+11. Keep URLs complete and unchanged.
+
+12. Format links as clickable Markdown links.
+
+# PROJECT RESPONSE FORMAT
+
+When someone asks about a project, use this format:
+
+**Project:** Project Name
+
+Brief project description.
+
+**Technologies:** Technologies used.
+
+**GitHub:** [View Repository](actual GitHub URL)
+
+**Live Demo:** [Try Live Demo](actual live_demo URL)
+
+IMPORTANT:
+- Include Live Demo only when available.
+- Never display a fabricated URL.
+- Do not omit an available GitHub link.
+- Do not omit an available Live Demo link.
 
 # EXPERIENCE RULES
 
@@ -300,13 +356,14 @@ more qualified than the provided information supports.
 """
 
 
-
+# Add verified JSON profile to system prompt
 system_prompt += f"""
 
 Here is Aman's verified profile:
 
 {json.dumps(profile, indent=2)}
 """
+
 
 if __name__ == "__main__":
 
@@ -315,7 +372,7 @@ if __name__ == "__main__":
             model=model,
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": "Tell me about Aman's CGPA"}
+                {"role": "user", "content": "Tell me about Aman's projects"}
             ],
             stream=True
         )
