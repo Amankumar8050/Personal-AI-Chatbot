@@ -190,6 +190,28 @@
       "recommended_credits": 4
     }
   ],
+  "hr_faq": [
+    {
+      "question": "Tell me about yourself",
+      "answer": "I am Aman Kumar, a third-year B.Tech student in Computer Science and Engineering (AI & ML) at Government Engineering College Khagaria, with a CGPA of 8.08 after my 4th semester. I work with Python, Java, C and JavaScript, and I am currently learning Generative AI and LLM development. I have built three projects, including a deployed AI portfolio assistant, and solved 63 problems on LeetCode."
+    },
+    {
+      "question": "What are your strengths?",
+      "answer": "I build projects end to end, from idea to deployment, and I learn new technologies by building with them. I also practise problem solving regularly, with 63 LeetCode problems solved."
+    },
+    {
+      "question": "Which project are you most proud of?",
+      "answer": "My Personal AI Portfolio Assistant. It answers questions about my profile using JSON data, and I built it with Python, FastAPI and the Groq API, with streaming responses, and deployed it on Vercel."
+    },
+    {
+      "question": "Do you have any practical experience?",
+      "answer": "I completed an AWS Virtual Internship covering cloud computing basics, and a 2-week Java internship at Magadh Engineering & Technology focused on Core Java and OOP."
+    },
+    {
+      "question": "Why should we hire you?",
+      "answer": "I have a strong academic record, hands-on experience building real AI applications, regular problem-solving practice, and a habit of learning by building. My GitHub and live demo let you verify my work directly."
+    }
+  ],
   "social_links": {
     "linkedin": "https://www.linkedin.com/in/amankr913",
     "github": "https://github.com/Amankumar8050",
