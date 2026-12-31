@@ -56,46 +56,11 @@ def chat(request: ChatRequest):
             detail="Message cannot be empty"
         )
 
-    # Language matching instructions
-    language_instruction = """
-    LANGUAGE MATCHING RULES:
-
-    1. Always identify the language and writing style of the
-       user's latest message.
-
-    2. If the user asks in English, respond in English.
-
-    3. If the user asks in Hindi using Devanagari script,
-       respond in Hindi using Devanagari script.
-
-    4. If the user asks in Hinglish (Hindi written in Roman
-       script mixed with English), respond in natural Hinglish
-       using Roman script.
-
-    5. If the user mixes Hindi and English, follow the
-       dominant language and writing style of their message.
-
-    6. Do not unnecessarily switch languages in the middle
-       of a response.
-
-    7. Maintain the same language and writing style throughout
-       the complete answer, including examples and explanations.
-
-    8. Use simple, natural and conversational language.
-
-    9. The latest user message determines the response language.
-       Do not blindly follow the language of previous messages.
-
-    10. These language rules must not override your existing
-        profile restrictions, factual accuracy rules or
-        instructions about answering only from Aman's profile.
-    """
-
-    # Start with original system prompt and language rules
+    # Start with original system prompt
     messages = [
         {
             "role": "system",
-            "content": system_prompt + "\n\n" + language_instruction
+            "content": system_prompt
         }
     ]
 
